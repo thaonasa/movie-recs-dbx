@@ -1,0 +1,21 @@
+{
+  "name": "movies_recs_pipeline",
+  "email_notifications": { "on_failure": ["you@example.com"] },
+  "job_clusters": [
+    {
+      "job_cluster_key": "small",
+      "new_cluster": { "spark_version": "14.3.x-scala2.12", "num_workers": 1 }
+    }
+  ],
+  "tasks": [
+    { "task_key": "run_dlt", "pipeline_task": { "pipeline_id": "PIPELINE_ID" } },
+    {
+      "task_key": "train_als",
+      "depends_on": [{ "task_key": "run_dlt" }],
+      "job_cluster_key": "small",
+      "notebook_task": {
+        "notebook_path": "/Repos/<YOUR-USER>/<YOUR-REPO>/notebooks/10_train_als.py"
+      }
+    }
+  ]
+}

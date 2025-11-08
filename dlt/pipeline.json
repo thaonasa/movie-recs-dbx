@@ -1,0 +1,26 @@
+{
+  "name": "movies_dlt",
+  "storage": "dbfs:/pipelines/movies",
+  "target": "movies",
+  "development": true,
+  "edition": "advanced",
+  "continuous": false,
+  "channel": "CURRENT",
+  "libraries": [
+    {
+      "notebook": {
+        "path": "/Repos/<YOUR-USER>/<YOUR-REPO>/dlt/01_dlt_movielens.py"
+      }
+    }
+  ],
+  "clusters": [
+    {
+      "label": "default",
+      "num_workers": 1
+    }
+  ],
+  "configuration": {
+    "movies.movies_path": "dbfs:/FileStore/movielens/movies.csv",
+    "movies.ratings_path": "dbfs:/FileStore/movielens/ratings.csv"
+  }
+}

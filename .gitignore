@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Databricks / local
+.dbc
+.databricks/
+logs/
+*.log
+tmp/
+.cache/
+
+# Env & secrets
+.env
+*.env
+.env.*
+
+# Data dumps
+data/
